@@ -1,7 +1,8 @@
 // School data for this website (source: HM contact list).
 import type { School, SchoolBase, SchoolExtra } from "../types/school";
 
-// The school this website belongs to.
+// The school this website belongs to; SITE_ID is also its GitHub repo and domain name.
+export const SITE_ID = "cmsoemaadan";
 export const SITE_UDISE = "20020301006";
 
 export const SCHOOL_LIST: SchoolBase[] = [
