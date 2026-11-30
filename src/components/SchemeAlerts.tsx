@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { addPrivate } from "../admin/content";
 import { useSentLog, useSubscribers, type AlertSubscriber } from "../data/schemeAlerts";
 import { CATEGORIES, eligible, SCHEMES, type Category, type WelfareScheme } from "../data/schemes";
-import { displayPhone } from "../data/schools";
+import { classNameEn, classNameHi, displayPhone } from "../data/schools";
 import { useLang } from "../i18n";
 import { useSchool } from "../schoolContext";
 
@@ -74,7 +74,7 @@ export function SchemeAlertSignup() {
           <select value={cls} onChange={(e) => setCls(Number(e.target.value))} className={input}>
             {classes.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {t(classNameEn(c), classNameHi(c))}
               </option>
             ))}
           </select>

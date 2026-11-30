@@ -42,6 +42,9 @@ import {
   schoolAddress,
   schoolAddressHi,
   schoolLevel,
+  classesLabelHi,
+  classNameEn,
+  classNameHi,
 } from "../data/schools";
 import { useSchool, useSchoolPath } from "../schoolContext";
 import { useLang } from "../i18n";
@@ -139,7 +142,7 @@ function Banner() {
             🙏 {t("Johar! Welcome", "जोहार! स्वागत है")}
           </span>
           <p className="text-xs font-semibold tracking-wide text-accent-400 uppercase sm:text-sm">
-            {t("CM School of Excellence", "मुख्यमंत्री उत्कृष्ट विद्यालय")} · {t(classesLabel(school), `कक्षा ${school.classFrom} से ${school.classTo}`)}
+            {t("CM School of Excellence", "मुख्यमंत्री उत्कृष्ट विद्यालय")} · {t(classesLabel(school), classesLabelHi(school))}
             {school.established ? ` · ${t("Est.", "स्थापना")} ${school.established}` : ""}
           </p>
           <h1 className="mt-2 text-2xl leading-tight font-bold sm:text-3xl md:text-4xl">
@@ -197,7 +200,7 @@ function Highlights() {
     {
       icon: "🎒",
       label: t("Classes", "कक्षाएँ"),
-      value: `${school.classFrom} – ${school.classTo}`,
+      value: `${t(classNameEn(school.classFrom), classNameHi(school.classFrom))} – ${school.classTo}`,
     },
     { icon: "🗺️", label: t("District", "ज़िला"), value: school.district },
     { icon: "📍", label: t("Block", "प्रखंड"), value: school.block },
@@ -309,6 +312,13 @@ function DigitalServices() {
       </div>
     </div>
   );
+}
+
+function groupLabel(from: number, to: number, min: number, max: number, t: (en: string, hi: string) => string): string {
+  const a = Math.max(from, min);
+  const b = Math.min(to, max);
+  if (a === 0 && b === 0) return t(classNameEn(0), classNameHi(0));
+  return `${t("Class", "कक्षा")} ${a}–${b}`;
 }
 
 function MoreLink({ to, children }: { to: string; children: ReactNode }) {
@@ -450,7 +460,7 @@ export function HomePage() {
                 { label: t("U-DISE code", "U-DISE कोड"), value: school.udise },
                 { label: t("Address", "पता"), value: t(schoolAddress(school), schoolAddressHi(school)) },
                 { label: t("School level", "स्तर"), value: schoolLevel(school) },
-                { label: t("Classes", "कक्षाएँ"), value: t(classesLabel(school), `कक्षा ${school.classFrom} से ${school.classTo}`) },
+                { label: t("Classes", "कक्षाएँ"), value: t(classesLabel(school), classesLabelHi(school)) },
                 ...(school.established
                   ? [{ label: t("Established", "स्थापना"), value: school.established }]
                   : []),
@@ -488,8 +498,7 @@ export function HomePage() {
                   className="flex flex-col gap-1 py-2.5 sm:flex-row sm:gap-4"
                 >
                   <span className="w-28 shrink-0 font-semibold text-brand-800">
-                    {t("Class", "कक्षा")} {Math.max(g.from, school.classFrom)}–
-                    {Math.min(g.to, school.classTo)}
+                    {groupLabel(g.from, g.to, school.classFrom, school.classTo, t)}
                   </span>
                   <span className="text-sm text-slate-700">
                     {g.subjects.join(", ")}

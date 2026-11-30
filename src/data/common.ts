@@ -29,6 +29,7 @@ export const welfareSchemes: Scheme[] = [
 ];
 
 export const subjectGroups: SubjectGroup[] = [
+  { from: 0, to: 0, subjects: ["Play-based learning", "Language", "Numbers", "Art & Craft", "Games"] },
   { from: 1, to: 2, subjects: ["Hindi", "English", "Mathematics", "Art & Craft", "Games"] },
   { from: 3, to: 5, subjects: ["Hindi", "English", "Mathematics", "Environmental Studies", "Art & Craft", "Games"] },
   { from: 6, to: 8, subjects: ["Hindi", "English", "Mathematics", "Science", "Social Science", "Sanskrit / Urdu"] },

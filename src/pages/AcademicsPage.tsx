@@ -1,8 +1,12 @@
 import { SchoolPageHeader } from "../components/SchoolPageHeader";
 import { ComingSoonNote, DataTable, PageBody, Section } from "../components/ui";
 import { STREAMS, subjectGroups } from "../data/common";
-import { classesLabel } from "../data/schools";
+import { classesLabel, classNameEn } from "../data/schools";
 import { useSchool } from "../schoolContext";
+
+function rangeEn(from: number, to: number): string {
+  return from === to ? classNameEn(from) : `${classNameEn(from)} – ${to}`;
+}
 
 export function AcademicsPage() {
   const school = useSchool();
@@ -18,7 +22,7 @@ export function AcademicsPage() {
             columns={[
               {
                 header: "Classes",
-                render: (r) => <span className="font-medium whitespace-nowrap">{`${Math.max(r.from, school.classFrom)} – ${Math.min(r.to, school.classTo)}`}</span>,
+                render: (r) => <span className="font-medium whitespace-nowrap">{rangeEn(Math.max(r.from, school.classFrom), Math.min(r.to, school.classTo))}</span>,
               },
               { header: "Main subjects", render: (r) => r.subjects.join(", ") },
             ]}

@@ -6,7 +6,7 @@ export const SITE_ID = "cmsoemaadan";
 export const SITE_UDISE = "20020301006";
 
 export const SCHOOL_LIST: SchoolBase[] = [
-  { slNo: 64, udise: "20020301006", district: "Palamu", block: "Panki", name: "CM SoE UPG RAJKIYEKRIT HIGH SCHOOL MAADAN", classFrom: 1, classTo: 10, hmName: "Rishikesh Kumar Singh", hmPhone: "7004606988" },
+  { slNo: 64, udise: "20020301006", district: "Palamu", block: "Panki", name: "CM SoE UPG RAJKIYEKRIT HIGH SCHOOL MAADAN", classFrom: 0, classTo: 12, hmName: "Rishikesh Kumar Singh", hmPhone: "7004606988" },
 ];
 
 const EXTRAS: Record<string, SchoolExtra> = {
@@ -21,8 +21,21 @@ export function getSchool(udise: string | undefined): School | undefined {
   return udise ? BY_UDISE.get(udise) : undefined;
 }
 
+// Class 0 is Balvatika (pre-primary).
+export function classNameEn(n: number): string {
+  return n === 0 ? "Balvatika" : `${n}`;
+}
+
+export function classNameHi(n: number): string {
+  return n === 0 ? "बालवाटिका" : `${n}`;
+}
+
 export function classesLabel(s: School): string {
-  return `Class ${s.classFrom} to ${s.classTo}`;
+  return `${s.classFrom === 0 ? "Balvatika" : `Class ${s.classFrom}`} to Class ${s.classTo}`;
+}
+
+export function classesLabelHi(s: School): string {
+  return `${s.classFrom === 0 ? "बालवाटिका" : `कक्षा ${s.classFrom}`} से कक्षा ${s.classTo}`;
 }
 
 export function schoolLevel(s: School): string {

@@ -1,5 +1,6 @@
 // Talks to the AI service. With VITE_AI_URL set, questions go to the Cloudflare Worker in ai-worker/
 // (which holds the API key); without it the site runs in demo mode with built-in sample answers.
+import { classesLabel } from "../data/schools";
 import type { School } from "../types/school";
 import { demoAnswer } from "./demo";
 
@@ -21,7 +22,7 @@ function schoolContext(s: School) {
     udise: s.udise,
     district: s.district,
     block: s.block,
-    classes: `${s.classFrom}-${s.classTo}`,
+    classes: classesLabel(s),
     hm: s.hmName ?? undefined,
     phone: s.hmPhone,
     village: s.village,

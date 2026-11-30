@@ -1,6 +1,6 @@
 // Built-in answers used when no AI service is connected (demo mode).
 import { admissionGuidelines, requiredDocuments, welfareSchemes } from "../data/common";
-import { displayPhone, schoolAddress } from "../data/schools";
+import { classesLabelHi, displayPhone, schoolAddress } from "../data/schools";
 import type { School } from "../types/school";
 import type { AiTool, ChatTurn } from "./client";
 
@@ -257,7 +257,7 @@ export function schoolBotAnswer(question: string, s: School): string {
   const has = (...words: string[]) => words.some((w) => q.includes(w));
   const phone = displayPhone(s.hmPhone);
   if (has("admission", "एडमिशन", "दाखिला", "नामांकन", "प्रवेश"))
-    return `**${s.name}** में कक्षा ${s.classFrom} से ${s.classTo} तक पढ़ाई होती है।\n\n${admissionGuidelines.map((g) => `- ${g}`).join("\n")}\n\nसही तारीख और सीटों के लिए स्कूल को फ़ोन करें: **${phone}**`;
+    return `**${s.name}** में ${classesLabelHi(s)} तक पढ़ाई होती है।\n\n${admissionGuidelines.map((g) => `- ${g}`).join("\n")}\n\nसही तारीख और सीटों के लिए स्कूल को फ़ोन करें: **${phone}**`;
   if (has("document", "कागज", "कागज़", "दस्तावेज"))
     return `एडमिशन के लिए ज़रूरी कागज़ात:\n\n${requiredDocuments.map((d) => `- ${d}`).join("\n")}`;
   if (has("fee", "फ़ीस", "फीस", "शुल्क", "पैसा"))
@@ -267,7 +267,7 @@ export function schoolBotAnswer(question: string, s: School): string {
   if (has("where", "कहाँ", "कहां", "address", "पता", "location", "रास्ता", "map", "नक्शा"))
     return `स्कूल का पता: **${schoolAddress(s)}**\n\nनक्शा देखने के लिए "Contact Us" पेज खोलें।`;
   if (has("class", "कक्षा", "क्लास"))
-    return `यहाँ **कक्षा ${s.classFrom} से ${s.classTo}** तक पढ़ाई होती है।`;
+    return `यहाँ **${classesLabelHi(s)}** तक पढ़ाई होती है।`;
   if (has("scheme", "योजना", "scholarship", "छात्रवृत्ति", "साइकिल", "पोशाक", "uniform", "mid-day", "भोजन"))
     return `छात्रों के लिए मुख्य योजनाएँ:\n\n${welfareSchemes.map((w) => `- **${w.name}:** ${w.details}`).join("\n")}\n\nपूरी जानकारी के लिए "AI Learning → छात्रवृत्ति खोजें" देखें।`;
   if (has("time", "समय", "timing", "खुलता", "छुट्टी", "holiday"))
